@@ -67,7 +67,8 @@ You can store the object in a primitive store too. But Persistent Map store
 is better, because map store will update value if you add a new key to
 the initial value.
 
-There is simple wrapper to store boolean:
+For boolean flags, use `persistentBoolean`. It defaults to `false` when
+the key is absent.
 
 ```ts
 import { persistentBoolean } from '@nanostores/persistent'
@@ -80,6 +81,7 @@ export const $reduceMotion = persistentBoolean('reduce-motion')
 `persistentJSON` is a handy shortcut for `persistentAtom` that takes care of JSON serialization for you.
 
 It works with any valid JSON type: objects, arrays, primitives (`string`, `number`, `boolean`, `null`).
+For a standalone boolean flag, see [`persistentBoolean`](#primitive-store).
 
 ```ts
 import { persistentJSON } from '@nanostores/persistent'
