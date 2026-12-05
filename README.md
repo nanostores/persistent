@@ -40,8 +40,10 @@ about using the store and subscribing to store’s changes in UI frameworks.
 
 ### Primitive Store
 
-The store with primitive value keeps the whole data in the single `localStorage`
-key.
+A `persistentAtom` stores its entire value under one `localStorage` key.
+By default, it accepts strings and `undefined`. To store another type, pass
+both `encode` and `decode`, or use [`persistentJSON`](#json-store) for
+JSON-compatible values.
 
 ```ts
 import { persistentAtom } from '@nanostores/persistent'
@@ -65,7 +67,8 @@ You can store the object in a primitive store too. But Persistent Map store
 is better, because map store will update value if you add a new key to
 the initial value.
 
-There is simple wrapper to store boolean:
+For boolean flags, use `persistentBoolean`. It defaults to `false` when
+the key is absent.
 
 ```ts
 import { persistentBoolean } from '@nanostores/persistent'
@@ -78,6 +81,7 @@ export const $reduceMotion = persistentBoolean('reduce-motion')
 `persistentJSON` is a handy shortcut for `persistentAtom` that takes care of JSON serialization for you.
 
 It works with any valid JSON type: objects, arrays, primitives (`string`, `number`, `boolean`, `null`).
+For a standalone boolean flag, see [`persistentBoolean`](#primitive-store).
 
 ```ts
 import { persistentJSON } from '@nanostores/persistent'
