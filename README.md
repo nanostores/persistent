@@ -40,8 +40,10 @@ about using the store and subscribing to store’s changes in UI frameworks.
 
 ### Primitive Store
 
-The store with primitive value keeps the whole data in the single `localStorage`
-key.
+A `persistentAtom` stores its entire value under one `localStorage` key.
+By default, it accepts strings and `undefined`. To store another type, pass
+both `encode` and `decode`, or use [`persistentJSON`](#json-store) for
+JSON-compatible values.
 
 ```ts
 import { persistentAtom } from '@nanostores/persistent'
